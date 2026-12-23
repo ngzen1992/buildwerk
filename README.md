@@ -1,0 +1,98 @@
+# Buildwerk
+
+Buildwerk keeps track of software work done by AI agents, and makes "the tests pass" a saved result for the exact code in question instead of a claim.
+
+It's one script with no dependencies, copied into your project. Records live in your own git repo, so any session can stop and another can pick up where it left off.
+
+**Status:** not released yet; the first release will be `v0.1.0`. Any AI tool that can run a shell command should be able to use it, but only Claude Code has been tried so far.
+
+## What you need
+
+- [Node](https://nodejs.org) 22 or newer
+- [Git](https://git-scm.com) 2.39 or newer
+- Windows, macOS or Linux. Windows doesn't need WSL
+
+Your project can be in any language.
+
+## Set up
+
+### Ask your AI tool
+
+Open your project in it and paste:
+
+```text
+Set up Buildwerk in this project, following "By hand" in the README at
+https://github.com/ngzen1992/buildwerk. Use the newest release, or main if
+there isn't one. Take the checks from what this project already runs, in its
+scripts and CI, and run them. Keep everything already in AGENTS.md and
+CLAUDE.md. Show me every change before you commit, and don't push anything.
+```
+
+### By hand
+
+1. If the folder isn't a git repo yet, run `git init`.
+2. Copy `buildwerk.mjs` and `work.md` into a folder called `.buildwerk` in your project.
+3. Create `.buildwerk/checks.json` with a name and command for each check. A brand-new project can start with `{}`:
+
+   ```json
+   {
+     "lint": "npm run lint",
+     "unit": "npm test"
+   }
+   ```
+
+4. Add this line to `AGENTS.md`, creating the file if needed:
+
+   ```text
+   Before starting or continuing any work, read .buildwerk/work.md.
+   ```
+
+5. For Claude Code, add a line saying `@AGENTS.md` to `CLAUDE.md`, creating the file if needed.
+6. Run `node .buildwerk/buildwerk.mjs run`. It should end with "All passed". With `{}` it says there are no checks, which is right until the project has a test.
+7. Commit the new files.
+
+**Check commands use your system's own shell,** which is `cmd.exe` on Windows. If people use the project on several systems, choose commands that work on all of them: `npm test` does, but `CI=1 npm test` fails on Windows.
+
+**A check mustn't leave new or changed files behind,** unless git ignores them. If it does, the result doesn't count and Buildwerk names the files.
+
+## Daily use
+
+Ask your AI tool for a change as usual. It creates an item, writes down how you'll know it's finished, and works through it. You'll mostly use one command yourself:
+
+```
+node .buildwerk/buildwerk.mjs status
+```
+
+It shows what's overdue, what's waiting for you and what's open. To continue an item in a fresh session, say "continue" and give its id.
+
+An item closes only when every criterion is proved on the current code, either by a check that passed or by someone who looked. [work.md](work.md) has the details.
+
+**These results can be faked** by anyone who can edit the files. They catch mistakes and forgetting. To stop a bad change from merging, run the same checks in CI with `node .buildwerk/buildwerk.mjs run`.
+
+## Update
+
+Replace `.buildwerk/buildwerk.mjs` and `.buildwerk/work.md` with the new versions. Leave `checks.json` alone; it's yours. The version is at the top of `buildwerk.mjs`.
+
+## What it may touch
+
+- **Your project files:** only what you add during setup. The script never edits them, though your check commands might.
+- **Your git repo:** a branch called `buildwerk/records`, checked out in `.git/buildwerk`. It shows up in `git worktree list`. Your staged changes, commits and other branches are left alone.
+- **Your remote** (`origin`, or the first one listed if there's no `origin`): nothing is pushed until you push the records once yourself with `git push -u origin buildwerk/records`. After that, every command pushes new records, and only that branch. Buildwerk also checks the remote for existing records the first time it runs in a clone, so that needs a connection.
+- **Git hooks and commit signing** are skipped for the records, since they're meant for your code.
+
+**The records are as visible as your repo.** If it's public, decide before that first push whether they should be. Check output is never saved, but item titles, notes and criteria are.
+
+With `CI=true`, which GitHub Actions sets, `run` saves no records and doesn't create the branch.
+
+## Limits
+
+- Files that git ignores, such as `.env`, aren't part of the check. Neither are uncommitted changes inside a submodule.
+- Working on the same project's records from two computers isn't supported yet.
+
+## Releases
+
+Releases are numbered, starting at `v0.1.0`, and the owner approves each one.
+
+## Licence
+
+[MIT](LICENSE)
