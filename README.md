@@ -41,15 +41,16 @@ CLAUDE.md. Show me every change before you commit, and don't push anything.
    }
    ```
 
-4. Add this line to `AGENTS.md`, creating the file if needed:
+4. If the project's formatter or linter scans every file, add `.buildwerk/buildwerk.mjs` to its ignore list, such as `.prettierignore` or `ignores` in the ESLint config. The script has its own style, which may fail yours.
+5. Add this line to `AGENTS.md`, creating the file if needed:
 
    ```text
    Before starting or continuing any work, read .buildwerk/work.md.
    ```
 
-5. For Claude Code, add a line saying `@AGENTS.md` to `CLAUDE.md`, creating the file if needed.
-6. Run `node .buildwerk/buildwerk.mjs run`. It should end with "All passed". With `{}` it says there are no checks, which is right until the project has a test.
-7. Commit the new files.
+6. For Claude Code, add a line saying `@AGENTS.md` to `CLAUDE.md`, creating the file if needed.
+7. Run `node .buildwerk/buildwerk.mjs run`. It should end with "All passed". With `{}` it says there are no checks, which is right until the project has a test.
+8. Commit the new files.
 
 **Check commands use your system's own shell,** which is `cmd.exe` on Windows. If people use the project on several systems, choose commands that work on all of them: `npm test` does, but `CI=1 npm test` fails on Windows.
 
