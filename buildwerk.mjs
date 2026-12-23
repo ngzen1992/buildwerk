@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process'
 import {
   appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync,
-  realpathSync, rmdirSync, rmSync, statSync, utimesSync, writeFileSync,
+  realpathSync, renameSync, rmdirSync, rmSync, statSync, utimesSync, writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
@@ -131,7 +131,10 @@ function openRecords() {
   const own = join(common, 'worktrees', basename(target))
   if (!existsSync(target) || realpathSync.native(target) !== realpathSync.native(own)) {
     writeFileSync(join(own, 'gitdir'), `${link}\n`)
-    writeFileSync(link, `gitdir: ${own}\n`)
+    // Replaced, not overwritten: git hides this file on Windows, which then refuses to write to it.
+    const fresh = join(own, `link-${process.pid}`)
+    writeFileSync(fresh, `gitdir: ${own}\n`)
+    renameSync(fresh, link)
   }
 }
 
