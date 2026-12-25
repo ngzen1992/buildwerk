@@ -17,8 +17,9 @@ node .buildwerk/buildwerk.mjs done <id>     close an item, or list what's missin
 3. **Work on the item's own branch, in its own git worktree** outside the project folder. Put the branch name in `item.json`.
 4. **Keep `notes.md` current:** what's done, what isn't, and what was ruled out and why. Write it for someone who has seen none of this conversation.
 5. **Run the checks** with `run`. Any later edit makes the results out of date, so run them again after the last one.
-6. **Ask for the owner's look last,** because any later change to the item makes it out of date too. Set `status` to `waiting` while you wait.
-7. **Keep the worktree until `done` succeeds.** It judges the code that is checked out.
+6. **Get a review** of every change to code, as described below.
+7. **Ask for the owner's look last,** because any later change to the item makes it out of date too. Set `status` to `waiting` while you wait.
+8. **Keep the worktree until `done` succeeds.** It judges the code that is checked out.
 
 ## item.json
 
@@ -53,7 +54,22 @@ An item without a branch doesn't need `change`.
 - **Never push the records for the first time without the owner's agreement.** `status` shows the command.
 - Don't weaken a check to make it pass. If a check is wrong, tell the owner.
 
+## Review
+
+Every item that changes code has this criterion: `{ "text": "Reviewed by a fresh session, with no open findings", "seen": null }`.
+
+1. Commit the change, and open the pull request if the project uses them. Start a session that hasn't seen the work, on a different model if you can. Give it only the item id, the commit or pull request, and `.buildwerk/review.md`. Don't tell it what you think of the change.
+2. **Confirm each finding before fixing it,** by making it happen. Then add a test that fails because of it, and fix the code. If a finding is wrong, say why on the pull request.
+3. If you changed the item's code, get another look at the new commit.
+4. When nothing is open, check that your worktree is clean and on the reviewed commit. Then fill in `seen`: who reviewed, which commit, and the change id from `show`.
+
+Updating the branch from main doesn't need another review, unless you had to resolve a conflict.
+
 ## Merging
+
+**Nothing merges automatically,** and every merge is a squash merge. Before merging, confirm that the review has no open findings and that CI passed on the latest commit.
+
+If the project has no CI, run every check in a clean worktree first, and the owner merges.
 
 If the owner has said the settings in Buildwerk's `github.md` are in place and tested, `.github/CODEOWNERS` lists the critical paths:
 

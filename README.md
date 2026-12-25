@@ -31,7 +31,7 @@ CLAUDE.md. Show me every change before you commit, and don't push anything.
 ### By hand
 
 1. If the folder isn't a git repo yet, run `git init`.
-2. Copy `buildwerk.mjs` and `work.md` into a folder called `.buildwerk` in your project.
+2. Copy `buildwerk.mjs`, `work.md` and `review.md` into a folder called `.buildwerk` in your project.
 3. Create `.buildwerk/checks.json` with a name and command for each check. A brand-new project can start with `{}`:
 
    ```json
@@ -68,11 +68,42 @@ It shows what's overdue, what's waiting for you and what's open. To continue an 
 
 An item closes only when every criterion is proved on the current code, either by a check that passed or by someone who looked. [work.md](work.md) has the details.
 
-**These results can be faked** by anyone who can edit the files. They catch mistakes and forgetting. To stop a bad change from merging, run the same checks in CI with `node .buildwerk/buildwerk.mjs run`. On GitHub, [github.md](github.md) then lists the settings that make passing CI required, and keep risky changes waiting for your approval.
+Every change to code is also reviewed by a fresh session that didn't build it, using [review.md](review.md).
+
+**These results can be faked** by anyone who can edit the files. They catch mistakes and forgetting. CI is what confirms them.
+
+## Run the checks in CI
+
+CI runs the same checks from a clean copy of the code, so a result there can't come from someone's edited files. If your project already has CI, add `node .buildwerk/buildwerk.mjs run` to it and remove only the steps it repeats. **It must cover at least what your CI covers today.**
+
+If it has none, and it's on GitHub, create `.github/workflows/checks.yml`:
+
+```yaml
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci # whatever installs your project
+      - run: node .buildwerk/buildwerk.mjs run
+```
+
+[github.md](github.md) then lists the settings that make passing CI required, and keep risky changes waiting for your approval.
 
 ## Update
 
-Replace `.buildwerk/buildwerk.mjs` and `.buildwerk/work.md` with the new versions. Leave `checks.json` alone; it's yours. The version is at the top of `buildwerk.mjs`.
+Replace `buildwerk.mjs`, `work.md` and `review.md` in `.buildwerk` with the new versions. Leave `checks.json` alone; it's yours. The version is at the top of `buildwerk.mjs`.
 
 ## What it may touch
 
