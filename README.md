@@ -68,7 +68,7 @@ It shows what's overdue, what's waiting for you and what's open. To continue an 
 
 An item closes only when every criterion is proved on the current code, either by a check that passed or by someone who looked. [work.md](work.md) has the details.
 
-**These results can be faked** by anyone who can edit the files. They catch mistakes and forgetting. To stop a bad change from merging, run the same checks in CI with `node .buildwerk/buildwerk.mjs run`.
+**These results can be faked** by anyone who can edit the files. They catch mistakes and forgetting. To stop a bad change from merging, run the same checks in CI with `node .buildwerk/buildwerk.mjs run`. On GitHub, [github.md](github.md) then lists the settings that make passing CI required, and keep risky changes waiting for your approval.
 
 ## Update
 

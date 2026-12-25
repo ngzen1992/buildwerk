@@ -53,6 +53,17 @@ An item without a branch doesn't need `change`.
 - **Never push the records for the first time without the owner's agreement.** `status` shows the command.
 - Don't weaken a check to make it pass. If a check is wrong, tell the owner.
 
+## Merging
+
+If the owner has said the settings in Buildwerk's `github.md` are in place and tested, `.github/CODEOWNERS` lists the critical paths:
+
+- **Light:** no listed path changed. It can merge once CI passes.
+- **Critical:** a listed path changed. It also needs the owner's approval on GitHub. Update the branch from main before asking, because later changes cancel the approval.
+
+Otherwise the owner merges every change.
+
+If a change is risky but touches no listed path, ask for the owner's approval anyway, and suggest adding the path. **Never use the owner's GitHub login,** and never change the rules, `CODEOWNERS` or a check to get something merged.
+
 ## Starting a new project
 
 1. Make a first commit with the product brief and the Buildwerk files.
