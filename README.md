@@ -101,6 +101,8 @@ jobs:
 
 [github.md](github.md) then lists the settings that make passing CI required, and keep risky changes waiting for your approval.
 
+[release.md](release.md) adds a release that only you can start, and a daily check that emails you when something is overdue.
+
 ## Update
 
 Replace `buildwerk.mjs`, `work.md` and `review.md` in `.buildwerk` with the new versions. Leave `checks.json` alone; it's yours. The version is at the top of `buildwerk.mjs`.

@@ -80,6 +80,14 @@ Otherwise the owner merges every change.
 
 If a change is risky but touches no listed path, ask for the owner's approval anyway, and suggest adding the path. **Never use the owner's GitHub login,** and never change the rules, `CODEOWNERS` or a check to get something merged.
 
+## Releasing
+
+**Only the owner starts a release.** Never start or re-run one, even if you can.
+
+- If a change needs watching once it's live, add a criterion before the release, such as `{ "text": "No rise in failed sign-ins for 2 days after the release", "seen": null }`. Name the signal and for how long.
+- Once it's released, set `due` to the day the watching ends, so it can't be forgotten. `seen` then says who looked, at what, and for how long.
+- **After a defect reaches users,** add the check that would have caught it. If that isn't possible, say why in `notes.md`.
+
 ## Starting a new project
 
 1. Make a first commit with the product brief and the Buildwerk files.
