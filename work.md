@@ -88,6 +88,10 @@ If a change is risky but touches no listed path, ask for the owner's approval an
 - Once it's released, set `due` to the day the watching ends, so it can't be forgotten. `seen` then says who looked, at what, and for how long.
 - **After a defect reaches users,** add the check that would have caught it. If that isn't possible, say why in `notes.md`.
 
+## Several items at once
+
+If the owner asks you to lead several items, read `.buildwerk/crew.md`. If a lead started you, work only on your own item, and report in its `notes.md`.
+
 ## Starting a new project
 
 1. Make a first commit with the product brief and the Buildwerk files.

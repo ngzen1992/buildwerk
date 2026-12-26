@@ -31,7 +31,7 @@ CLAUDE.md. Show me every change before you commit, and don't push anything.
 ### By hand
 
 1. If the folder isn't a git repo yet, run `git init`.
-2. Copy `buildwerk.mjs`, `work.md` and `review.md` into a folder called `.buildwerk` in your project.
+2. Copy `buildwerk.mjs`, `work.md`, `review.md` and `crew.md` into a folder called `.buildwerk` in your project.
 3. Create `.buildwerk/checks.json` with a name and command for each check. A brand-new project can start with `{}`:
 
    ```json
@@ -70,6 +70,8 @@ An item closes only when every criterion is proved on the current code, either b
 
 Every change to code is also reviewed by a fresh session that didn't build it, using [review.md](review.md).
 
+To have several items worked on at once, ask for it: "Read .buildwerk/crew.md and lead the open items." That session starts the others, and brings you only decisions and finished work. [crew.md](crew.md) has the rules.
+
 **These results can be faked** by anyone who can edit the files. They catch mistakes and forgetting. CI is what confirms them.
 
 ## Run the checks in CI
@@ -105,7 +107,7 @@ jobs:
 
 ## Update
 
-Replace `buildwerk.mjs`, `work.md` and `review.md` in `.buildwerk` with the new versions. Leave `checks.json` alone; it's yours. The version is at the top of `buildwerk.mjs`.
+Replace `buildwerk.mjs`, `work.md`, `review.md` and `crew.md` in `.buildwerk` with the new versions. Leave `checks.json` alone; it's yours. The version is at the top of `buildwerk.mjs`.
 
 ## What it may touch
 
