@@ -41,7 +41,7 @@ CLAUDE.md. Show me every change before you commit, and don't push anything.
    }
    ```
 
-4. If the project's formatter or linter scans every file, add `.buildwerk/buildwerk.mjs` to its ignore list, such as `.prettierignore` or `ignores` in the ESLint config. The script has its own style, which may fail yours.
+4. If the project's formatter or linter scans every file, add `.buildwerk/` to its ignore list, such as `.prettierignore` or `ignores` in the ESLint config. These files have their own style, which may fail yours.
 5. Add this line to `AGENTS.md`, creating the file if needed:
 
    ```text
