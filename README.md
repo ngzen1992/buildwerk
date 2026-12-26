@@ -6,6 +6,25 @@ It's one script with no dependencies, copied into your project. Records live in 
 
 **Status:** not released yet; the first release will be `v0.1.0`. Any AI tool that can run a shell command should be able to use it, but only Claude Code has been tried so far.
 
+## How it works
+
+```mermaid
+flowchart TD
+    ask["You ask for a change"] --> item["AI writes down the goal,<br/>and how to tell it's finished"]
+    item --> build["AI builds it,<br/>and runs the checks"]
+    build --> review["A fresh AI session reviews it"]
+    review -->|problems found| build
+    review -->|no problems| merge["You approve the merge"]
+    merge --> release["You release it"]
+    release --> done["The item closes,<br/>once everything is proved"]
+    classDef you stroke-width:4px
+    class ask,merge,release you
+```
+
+The thick boxes are your steps. Every step is saved in your git repo, so another session can carry on from any point.
+
+With the [GitHub settings](github.md) in place, small, safe changes can merge without waiting for you.
+
 ## What you need
 
 - [Node](https://nodejs.org) 22 or newer
