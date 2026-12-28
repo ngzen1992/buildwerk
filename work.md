@@ -58,7 +58,7 @@ An item without a branch doesn't need `change`.
 
 Every item that changes code has this criterion: `{ "text": "Reviewed by a fresh session, with no open findings", "seen": null }`.
 
-1. Commit the change, and open the pull request if the project uses them. Start a session that hasn't seen the work, on a different model if you can. Give it only the item id, the commit or pull request, and `.buildwerk/review.md`. Don't tell it what you think of the change.
+1. Commit the change, and open the pull request (a merge request on GitLab) if the project uses them. Start a session that hasn't seen the work, on a different model if you can. Give it only the item id, the commit or pull request, and `.buildwerk/review.md`. Don't tell it what you think of the change.
 2. **Confirm each finding before fixing it,** by making it happen. Then add a test that fails because of it, and fix the code. If a finding is wrong, say why on the pull request.
 3. If you changed the item's code, get another look at the new commit.
 4. When nothing is open, check that your worktree is clean and on the reviewed commit. Then fill in `seen`: who reviewed, which commit, and the change id from `show`.
@@ -71,14 +71,14 @@ Updating the branch from main doesn't need another review, unless you had to res
 
 If the project has no CI, run every check in a clean worktree first, and the owner merges.
 
-If the owner has said the settings in Buildwerk's `github.md` are in place and tested, `.github/CODEOWNERS` lists the critical paths:
+If the owner has said the settings in Buildwerk's `github.md` or `gitlab.md` are in place and tested, `CODEOWNERS` (in `.github` on GitHub) lists the critical paths:
 
 - **Light:** no listed path changed. It can merge once CI passes.
-- **Critical:** a listed path changed. It also needs the owner's approval on GitHub. Update the branch from main before asking, because later changes cancel the approval.
+- **Critical:** a listed path changed. It also needs the owner's approval on GitHub or GitLab. Update the branch from main before asking, because later changes cancel the approval.
 
 Otherwise the owner merges every change.
 
-If a change is risky but touches no listed path, ask for the owner's approval anyway, and suggest adding the path. **Never use the owner's GitHub login,** and never change the rules, `CODEOWNERS` or a check to get something merged.
+If a change is risky but touches no listed path, ask for the owner's approval anyway, and suggest adding the path. **Never use the owner's GitHub or GitLab login,** and never change the rules, `CODEOWNERS` or a check to get something merged.
 
 ## Releasing
 
@@ -95,5 +95,5 @@ If the owner asks you to lead several items, read `.buildwerk/crew.md`. If a lea
 ## Starting a new project
 
 1. Make a first commit with the product brief and the Buildwerk files.
-2. The first item sets up the project skeleton, one real passing test in `checks.json` and, on GitHub, CI that runs `node .buildwerk/buildwerk.mjs run`.
+2. The first item sets up the project skeleton, one real passing test in `checks.json` and, on GitHub or GitLab, CI that runs `node .buildwerk/buildwerk.mjs run`.
 3. Split the brief into small items that can each be merged and checked alone. Agree the order with the owner before building them.

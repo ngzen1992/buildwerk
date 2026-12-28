@@ -23,7 +23,7 @@ flowchart TD
 
 The thick boxes are your steps. Every step is saved in your git repo, so another session can carry on from any point.
 
-With the [GitHub settings](github.md) in place, small, safe changes can merge without waiting for you.
+With the [GitHub](github.md) or [GitLab](gitlab.md) settings in place, small, safe changes can merge without waiting for you. On GitLab, that needs a paid plan.
 
 ## What you need
 
@@ -97,6 +97,8 @@ To have several items worked on at once, ask for it: "Read .buildwerk/crew.md an
 
 CI runs the same checks from a clean copy of the code, so a result there can't come from someone's edited files. If your project already has CI, add `node .buildwerk/buildwerk.mjs run` to it and remove only the steps it repeats. **It must cover at least what your CI covers today.**
 
+**On GitLab,** follow [gitlab.md](gitlab.md) instead of the rest of this section.
+
 If it has none, and it's on GitHub, create `.github/workflows/checks.yml`:
 
 ```yaml
@@ -137,7 +139,7 @@ Replace `buildwerk.mjs`, `work.md`, `review.md` and `crew.md` in `.buildwerk` wi
 
 **The records are as visible as your repo.** If it's public, decide before that first push whether they should be. Check output is never saved, but item titles, notes and criteria are.
 
-With `CI=true`, which GitHub Actions sets, `run` saves no records and doesn't create the branch.
+With `CI=true`, which GitHub Actions and GitLab set, `run` saves no records and doesn't create the branch.
 
 ## Limits
 

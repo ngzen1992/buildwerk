@@ -150,19 +150,20 @@ function createRecords(cwd) {
       git(['config', `branch.${BRANCH}.remote`, remote])
       git(['config', `branch.${BRANCH}.merge`, local])
     } else {
-      git(['update-ref', local, git(['commit-tree', git(['mktree']), '-m', 'Start Buildwerk records'])])
+      git(['update-ref', local, git(['commit-tree', git(['mktree']), '-m', 'Start Buildwerk records\n\n[skip ci]'])])
     }
   }
   inRecords(['worktree', 'add', '-q', records, BRANCH], { cwd })
 }
 
 // Commits whatever has changed in the records, including edits made by hand, then pushes.
+// [skip ci]: a GitLab project can have a CI file kept elsewhere, which would run for this branch too.
 function save(message) {
   const giveUp = Date.now() + WAIT
   for (;;) {
     try {
       inRecords(['add', '-A', '-f'])
-      if (inRecords(['diff', '--cached', '--name-only'])) inRecords(['commit', '-q', '--no-gpg-sign', '-m', message])
+      if (inRecords(['diff', '--cached', '--name-only'])) inRecords(['commit', '-q', '--no-gpg-sign', '-m', `${message}\n\n[skip ci]`])
       break
     } catch (error) {
       if (!/lock|nothing (added )?to commit|no changes added|short read|unable to index|permission denied/i.test(error.message)) throw error

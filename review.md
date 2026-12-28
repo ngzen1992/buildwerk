@@ -12,7 +12,7 @@ You're reviewing work you didn't build. Your job is to find what's wrong with it
 4. **Answer the questions below** that fit the change.
 5. **Run the checks** in your worktree with `node .buildwerk/buildwerk.mjs run`. Then try to prove each finding by running the code. Drop it if it turns out to be wrong. If you couldn't run it, say so.
 6. **Break the code on purpose,** to see if the tests notice. For each criterion, make the small mistakes a builder could really make: drop a condition, leave out one part of a comparison, move a limit by one. Make one at a time, run the tests with their own command from `checks.json`, and undo it with `git restore`. If every test still passes and the result is wrong for something the project could really be given, that's a finding. Finish with `git status` showing no changes.
-7. **Post the result** on the pull request. If there isn't one, give it to whoever asked.
+7. **Post the result** on the pull request, or merge request on GitLab. If there isn't one, give it to whoever asked.
 
 ## Always ask
 
