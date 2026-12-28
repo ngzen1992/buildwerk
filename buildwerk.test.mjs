@@ -210,6 +210,7 @@ test('records are pushed only after the first push by hand, and a new clone uses
   assert.equal(git(hub, 'branch', '--list', 'buildwerk/records'), '')
 
   git(repo, 'push', '-q', '-u', 'origin', 'buildwerk/records')
+  for (const message of git(repo, 'log', '--format=%B%x00', 'buildwerk/records').split('\0').filter((text) => text.trim())) assert.match(message, /\[skip ci\]/)
   const second = ok(repo, 'new', 'Second')
   assert.match(git(hub, 'ls-tree', '-r', '--name-only', 'buildwerk/records'), new RegExp(second))
 
