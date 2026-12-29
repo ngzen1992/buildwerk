@@ -4,7 +4,7 @@ Buildwerk keeps track of software work done by AI agents, and makes "the tests p
 
 It's one script with no dependencies, copied into your project. Records live in your own git repo, so any session can stop and another can pick up where it left off.
 
-**Status:** not released yet; the first release will be `v0.1.0`. Any AI tool that can run a shell command should be able to use it, but only Claude Code has been tried so far.
+**Status:** `v0.1.0` is the first release. Any AI tool that can run a shell command should be able to use it, but only Claude Code has been tried so far.
 
 ## How it works
 
