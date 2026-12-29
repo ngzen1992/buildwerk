@@ -166,7 +166,7 @@ function save(message) {
       if (inRecords(['diff', '--cached', '--name-only'])) inRecords(['commit', '-q', '--no-gpg-sign', '-m', `${message}\n\n[skip ci]`])
       break
     } catch (error) {
-      if (!/lock|nothing (added )?to commit|no changes added|short read|unable to index|permission denied/i.test(error.message)) throw error
+      if (!/lock|nothing (added )?to commit|no changes added|empty commit message|short read|unable to index|permission denied/i.test(error.message)) throw error
       if (Date.now() > giveUp) throw new Error(`gave up saving the records after ${WAIT / 1000} seconds. The changes are still in ${records}, but not committed.\n${error.message}`)
       sleep(50 + Math.random() * 200)
     }
