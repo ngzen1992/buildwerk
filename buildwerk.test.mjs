@@ -156,6 +156,18 @@ test('twenty commands at once, from two worktrees, lose nothing', async () => {
   assert.equal(git(join(repo, '.git', 'buildwerk'), 'status', '--porcelain'), '')
 })
 
+// Git writes every commit message to the same file, so another command can empty it just before it's read.
+test('a commit message emptied by another command is tried again', () => {
+  ok(repo, 'status')
+  const hooks = join(repo, '.git', 'buildwerk', 'no-hooks') // where the script tells git to look
+  mkdirSync(hooks)
+  const hook = join(hooks, 'prepare-commit-msg')
+  writeFileSync(hook, '#!/bin/sh\n[ -e "$0.used" ] || { : > "$0.used"; : > "$1"; }\n', { mode: 0o755 })
+  const id = ok(repo, 'new', 'First')
+  readFileSync(`${hook}.used`) // the hook did run
+  assert.match(git(repo, 'ls-tree', '-r', '--name-only', 'buildwerk/records'), new RegExp(id))
+})
+
 test('status shows broken, hand-closed and overdue items', () => {
   const broken = ok(repo, 'new', 'Broken')
   const badDate = ok(repo, 'new', 'Bad date')
